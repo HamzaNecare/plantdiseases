@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Disease Detection AI</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <!-- Background Elements -->
+    <div class="blob shape-1"></div>
+    <div class="blob shape-2"></div>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fa-solid fa-leaf text-gradient"></i>
+                <h1 class="text-gradient">Plant<span class="font-light">AI</span></h1>
+            </div>
+            <p class="subtitle">Yapay Zeka Destekli Bitki Hastalığı Tespiti</p>
+        </header>
+
+        {% if not model_loaded %}
+        <div class="warning-banner">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span><strong>Uyarı:</strong> Eğitilmiş bir model bulunamadı! Lütfen önce arkaplanda
+                <code>python train.py</code> komutu ile modeli eğitin.</span>
+        </div>
+        {% endif %}
+
+        <main class="main-content">
+            <div class="upload-section">
+                <div class="glass-card upload-card" id="drop-area">
+                    <form id="upload-form">
+                        <input type="file" id="file-input" accept="image/*" hidden>
+
+                        <div class="upload-placeholder" id="upload-placeholder">
+                            <div class="icon-pulse">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                            </div>
+                            <h3>Fotoğrafı Sürükleyin veya Seçin</h3>
+                            <p>Desteklenen formatlar: JPG, PNG, WEBP</p>
+                            <button type="button" class="btn-primary" id="browse-btn">Gözat</button>
+                        </div>
+
+                        <div class="preview-container hidden" id="preview-container">
+                            <img id="image-preview" src="" alt="Preview">
+                            <div class="preview-overlay">
+                                <button type="button" class="btn-icon" id="remove-btn" title="Kaldır">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary analyze-btn hidden" id="analyze-btn" {% if not
+                            model_loaded %}disabled{% endif %}>
+                            <i class="fa-solid fa-microchip"></i> Analiz Et
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="result-section hidden" id="result-section">
+                <div class="glass-card result-card">
+                    <div class="loader-container hidden" id="loader">
+                        <div class="scanning-beam"></div>
+                        <i class="fa-solid fa-robot fa-beat-fade"></i>
+                        <p>Yapay Zeka Analiz Ediyor...</p>
+                    </div>
+
+                    <div class="result-content hidden" id="result-content">
+                        <h2>Analiz Sonucu</h2>
+
+                        <div class="result-data">
+                            <div class="data-item">
+                                <span class="label">Tespit Edilen Tür / Hastalık</span>
+                                <h3 id="result-class" class="text-gradient">Elma - Kara Leke</h3>
+                            </div>
+
+                            <div class="data-item">
+                                <span class="label">Güven Skoru</span>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar" id="confidence-bar"></div>
+                                    <span class="confidence-text" id="confidence-text">98.5%</span>
+                                </div>
+                            </div>
+
+                            <div class="status-indicator" id="status-indicator">
+                                <!-- Dynamically added via JS -->
+                            </div>
+                        </div>
+
+                        <button class="btn-secondary" id="reset-btn">Yeni Fotoğraf Yükle</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+
+    </div>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
